@@ -1,0 +1,143 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CustomPlantClassTemplateCreator.ViewModels"
+        x:Class="CustomPlantClassTemplateCreator.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="CustomPlantClassTemplateCreator"
+        Width="980"
+        Height="680"
+        MinWidth="740"
+        MinHeight="540"
+        Background="#FFFFFF"
+        RequestedThemeVariant="Light">
+
+    <Grid x:Name="LayoutGrid">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="270" />
+            <ColumnDefinition Width="5" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#FFFFFF" Padding="18,22,16,20">
+            <Grid RowDefinitions="Auto,*">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <TextBlock x:Name="SettingsTitle"
+                               Text="Settings"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"
+                               Foreground="#17456B" />
+                    <Button x:Name="SettingsToggleButton"
+                            Grid.Column="1"
+                            Content="&lt;&lt;"
+                            ToolTip.Tip="Collapse settings"
+                            Click="ToggleSettingsSidebar_Click"
+                            Padding="8,4"
+                            Background="#EAF7FF"
+                            Foreground="#176C9E" />
+                </Grid>
+
+                <ScrollViewer x:Name="SettingsContent"
+                              Grid.Row="1"
+                              Margin="0,24,0,0"
+                              VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="18">
+                        <TextBlock Text="Export preferences"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="#317CA8" />
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Export target folder" FontWeight="SemiBold" />
+                            <TextBox Text="{Binding TargetDirectory}"
+                                     PlaceholderText="Choose an export folder"
+                                     TextWrapping="Wrap" />
+                            <Button Content="Browse for folder..."
+                                    Click="BrowseTargetDirectory_Click"
+                                    HorizontalAlignment="Stretch"
+                                    Background="#EAF7FF"
+                                    Foreground="#176C9E" />
+                            <TextBlock Text="Defaults to the folder containing this application."
+                                       FontSize="12"
+                                       TextWrapping="Wrap"
+                                       Foreground="#657B8B" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <Border Grid.Column="1" Background="#54B9F2" />
+
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel MaxWidth="680"
+                        Spacing="22"
+                        Margin="42,34"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Custom Plant Class Project"
+                               FontSize="30"
+                               FontWeight="SemiBold"
+                               Foreground="#17456B" />
+                    <TextBlock Text="Choose an assetbundle and project name to create a project from the template ZIP beside this application."
+                               TextWrapping="Wrap"
+                               Foreground="#526B7D" />
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Assetbundle" FontWeight="SemiBold" Foreground="#17456B" />
+                    <Border x:Name="AssetBundleDropZone"
+                            MinHeight="142"
+                            Padding="16"
+                            BorderBrush="#65B8E8"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Background="#EFF9FF">
+                        <StackPanel Spacing="12" VerticalAlignment="Center">
+                            <TextBlock Text="Drop an assetbundle here"
+                                       HorizontalAlignment="Center"
+                                       FontWeight="SemiBold"
+                                       Foreground="#176C9E" />
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <TextBox Grid.Column="0"
+                                         Text="{Binding AssetBundlePath}"
+                                         PlaceholderText="Assetbundle path" />
+                                <Button Grid.Column="1"
+                                        Content="Browse..."
+                                        Click="BrowseAssetBundle_Click"
+                                        Background="#DDF2FF"
+                                        Foreground="#176C9E" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Project name" FontWeight="SemiBold" Foreground="#17456B" />
+                    <TextBox Text="{Binding ProjectName}"
+                             PlaceholderText="Used for the project folder and .csproj filename" />
+                </StackPanel>
+
+                <Button Content="Create project"
+                        Click="ExportProject_Click"
+                        IsEnabled="{Binding CanExport}"
+                        HorizontalAlignment="Left"
+                        MinWidth="170"
+                        Padding="18,10"
+                        Background="#278FC8"
+                        Foreground="White"
+                        FontWeight="SemiBold" />
+
+                <TextBlock Text="{Binding StatusMessage}"
+                           IsVisible="{Binding StatusIsNotError}"
+                           TextWrapping="Wrap"
+                           Foreground="#317CA8" />
+                <TextBlock Text="{Binding StatusMessage}"
+                           IsVisible="{Binding StatusIsError}"
+                           Foreground="Tomato"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
